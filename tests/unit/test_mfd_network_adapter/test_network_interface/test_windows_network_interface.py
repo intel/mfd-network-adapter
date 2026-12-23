@@ -176,12 +176,12 @@ class TestWindowsNetworkInterface:
         )
         expected = "4.00 0x8001beac N/A"
         eetrack_id_cmd = (
-            "(Get-CimInstance -Namespace 'root/wmi' -ClassName IntlLan_EetrackId -ErrorAction SilentlyContinue)"
-            ".Where({$_.InstanceName -eq (Get-NetAdapter -Name 'Ethernet 3').InterfaceDescription}).Id"
+            "(Get-CimInstance -Namespace 'root/wmi' -ClassName IntlLan_EetrackId -ErrorAction SilentlyContinue | "
+            "Where-Object { $_.InstanceName -eq (Get-NetAdapter -Name 'Ethernet 3').InterfaceDescription }).Id"
         )
         nvm_version_cmd = (
-            "(Get-CimInstance -Namespace 'root/wmi' -ClassName IntlLan_EepromVersion -ErrorAction SilentlyContinue)"
-            ".Where({$_.InstanceName -eq (Get-NetAdapter -Name 'Ethernet 3').InterfaceDescription}).Version"
+            "(Get-CimInstance -Namespace 'root/wmi' -ClassName IntlLan_EepromVersion -ErrorAction SilentlyContinue | "
+            "Where-Object { $_.InstanceName -eq (Get-NetAdapter -Name 'Ethernet 3').InterfaceDescription }).Version"
         )
         assert interface.get_firmware_version() == expected
         interface._connection.execute_powershell.assert_has_calls(
