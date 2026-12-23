@@ -202,12 +202,12 @@ class WindowsNetworkInterface(NetworkInterface):
         """
         combo_boot_version = "N/A"  # todo
         eetrack_id_cmd = (
-            "(Get-CimInstance -Namespace 'root/wmi' -ClassName IntlLan_EetrackId -ErrorAction SilentlyContinue)"
-            f".Where({{$_.InstanceName -eq (Get-NetAdapter -Name '{self.name}').InterfaceDescription}}).Id"
+            "(Get-CimInstance -Namespace 'root/wmi' -ClassName IntlLan_EetrackId -ErrorAction SilentlyContinue | "
+            f"Where-Object {{ $_.InstanceName -eq (Get-NetAdapter -Name '{self.name}').InterfaceDescription }}).Id"
         )
         nvm_version_cmd = (
-            "(Get-CimInstance -Namespace 'root/wmi' -ClassName IntlLan_EepromVersion -ErrorAction SilentlyContinue)"
-            f".Where({{$_.InstanceName -eq (Get-NetAdapter -Name '{self.name}').InterfaceDescription}}).Version"
+            "(Get-CimInstance -Namespace 'root/wmi' -ClassName IntlLan_EepromVersion -ErrorAction SilentlyContinue | "
+            f"Where-Object {{ $_.InstanceName -eq (Get-NetAdapter -Name '{self.name}').InterfaceDescription }}).Version"
         )
         raw_eetrack_id = self._connection.execute_powershell(eetrack_id_cmd, shell=True).stdout.strip()
         raw_nvm_version = self._connection.execute_powershell(nvm_version_cmd, shell=True).stdout.strip()
